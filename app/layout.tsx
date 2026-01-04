@@ -1,17 +1,18 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
+import AuthSessionProvider from "@/components/session-provider"
+import { Toaster } from "@/components/ui/toaster"
+import { ThemeProvider } from "@/components/theme-provider"
 import "./globals.css"
 
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-sans" })
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
 export const metadata: Metadata = {
-  title: "Tech Genesis Malawi - Software Development & Innovation",
+  title: "My Portfolio - Personal Portfolio & Admin Dashboard",
   description:
-    "Leading software development company in Malawi specializing in Web3, blockchain, IoT, and full-stack development solutions",
-  generator: "v0.app",
+    "Personal portfolio website with admin dashboard for managing projects, skills, and experience",
   icons: {
     icon: [
       {
@@ -37,10 +38,14 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
-        {children}
-        <Analytics />
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+          <AuthSessionProvider>
+            {children}
+            <Toaster />
+          </AuthSessionProvider>
+        </ThemeProvider>
       </body>
     </html>
   )
